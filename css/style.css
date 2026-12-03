@@ -229,23 +229,65 @@
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled)
 {
-    body:not(.loaded) .top_block_title
+    .top_menu
+    {
+        --reveal-delay: 100ms;
+    }
+
+    .top_block_title
+    {
+        --reveal-delay: 700ms;
+        --reveal-duration: 450ms;
+        --reveal-start: translateY(28px);
+    }
+
+    .content_title,
+    .text,
+    .content_list,
+    .order_title
+    {
+        --reveal-delay: 1280ms;
+        --reveal-start: translateY(14px);
+    }
+
+    .order_button,
+    .button_light
+    {
+        --reveal-delay: 1480ms;
+        --reveal-start: translateY(12px);
+    }
+
+    .order_picture_wrapper
+    {
+        --reveal-delay: 1600ms;
+        --reveal-duration: 500ms;
+        --reveal-start: translateY(48px) scale(0.65);
+    }
+
+    .bottom_menu
+    {
+        --reveal-delay: 2080ms;
+        --reveal-start: translateY(10px);
+    }
+
+    body:not(.loaded) .promo-reveal:not(:focus-within)
     {
         opacity: 0;
     }
 
-    body.loaded .top_block_title
+    body.loaded .promo-reveal
     {
-        animation: reveal-title 700ms ease-out;
+        animation: promo-reveal var(--reveal-duration, 300ms) ease-out var(--reveal-delay) both;
     }
 
-    @keyframes reveal-title
+    @keyframes promo-reveal
     {
         from
         {
             opacity: 0;
-            transform: translateY(20px);
+            transform: var(--reveal-start, none);
         }
+
         to
         {
             opacity: 1;
